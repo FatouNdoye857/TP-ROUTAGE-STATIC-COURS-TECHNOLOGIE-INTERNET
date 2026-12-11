@@ -28,7 +28,7 @@ La topologie interconnecte trois réseaux locaux (**LAN DSTI**, **LAN DGAE** et 
 
 ### Topologie GNS3
 
-![Topologie GNS3](images/01-topologie-gns3.png)
+![Topologie GNS3](images/images_01-topologie-gns3.png)
 
 ### Plan d'adressage IP (VLSM)
 
@@ -114,20 +114,20 @@ PC3> ping 196.1.95.2
 84 bytes from 196.1.95.2 icmp_seq=5 ttl=62 time=51.650 ms
 ```
 
-![Tests de connectivité Ping](images/02-tests-ping.png)
+![Tests de connectivité Ping](images/images_02-tests-ping.png)
 
 ### 3.2. Tables de routage des routeurs (`show ip route`)
 
 La commande `show ip route` permet de vérifier que les réseaux locaux sont marqués **`C`** (*Connected*) et que toutes les routes distantes sont installées avec le code **`S`** (*Static*) et une distance administrative de **`1`**.
 
 #### Table de routage de R-DGAE
-![Table de routage R-DGAE](images/04-table-routage-rdgae.png)
+![Table de routage R-DGAE](images/images_04-table-routage-rdgae.png)
 
 #### Table de routage de R-DSTI
-![Table de routage R-DSTI](images/05-table-routage-rdsti.png)
+![Table de routage R-DSTI](images/images_05-table-routage-rdsti.png)
 
 #### Table de routage de R-DGO
-![Table de routage R-DGO](images/03-table-routage-rdgo.png)
+![Table de routage R-DGO](images/images_03-table-routage-rdgo.png)
 
 ### 3.3. Analyse des trames avec Wireshark sur deux liaisons
 
@@ -135,12 +135,12 @@ Pour observer le comportement du routage statique à différents points du chemi
 
 * **Liaison 1 — Liaison d'accès / LAN (`R-DSTI` ↔ `Switch1`) :** Relie le routeur d'accès au réseau local. Elle permet d'observer la résolution ARP ainsi que les trames Ethernet II (adresses MAC source/destination sur le LAN) et le paquet IP avec les adresses IP d'origine et de destination.
 
-![Capture Wireshark ARP LAN](images/06-capture-wireshark-arp.jpg)
-![Capture Wireshark ICMP LAN](images/06-capture-wireshark-icmp.jpg)
+![Capture Wireshark ARP LAN](images/images_06-capture-wireshark-arp.jpg)
+![Capture Wireshark ICMP LAN](images/images_06-capture-wireshark-icmp.jpg)
 
 * **Liaison 2 — Liaison inter-routeurs / WAN (`R-DSTI` ↔ `R-DGAE`) :** Relie deux routeurs. Elle permet de vérifier que les adresses IP source et destination restent identiques de bout en bout tandis que l'encapsulation de couche 2 (**Cisco HDLC**) correspond au lien série entre les deux routeurs et que le **TTL** diminue à chaque saut (`ttl=63`).
 
-![Capture Wireshark ICMP WAN](images/07-capture-wireshark-wan.jpg)
+![Capture Wireshark ICMP WAN](images/images_07-capture-wireshark-wan.jpg)
 
 #### Récapitulatif des liaisons capturées
 
